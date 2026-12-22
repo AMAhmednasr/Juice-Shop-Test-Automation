@@ -1,0 +1,9 @@
+
+{
+  "productSearch": {
+    "validSearch": "apple",
+    "invalidSearch": "xyz123noproduct",
+    "expectedProduct": "Apple Juice (1000ml)",
+    "noResultsMessage": "No results found"
+  }
+}
