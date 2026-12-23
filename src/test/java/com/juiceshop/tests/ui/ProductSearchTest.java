@@ -62,7 +62,7 @@ public class ProductSearchTest extends BaseTest {
 
     @BeforeClass
     public void preCondition() {
-        testData = new JsonReader("product-search-data");
+        testData = new JsonReader("product-search-data.json");
     }
 
     @BeforeMethod

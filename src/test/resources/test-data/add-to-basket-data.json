@@ -1,0 +1,11 @@
+
+{
+  "password": "Password123!",
+  "securityQuestionId": "1",
+  "securityAnswer": "Ahmed",
+  "productId": "1",
+  "basketId": "1",
+  "quantity": "1",
+  "expectedSuccessStatusCode": "200",
+  "expectedUnauthorizedStatusCode": "401"
+}

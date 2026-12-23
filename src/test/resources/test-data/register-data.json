@@ -1,4 +1,3 @@
-
 {
   "email": "ahmed.qa",
   "password": "Test@12345",
@@ -7,5 +6,10 @@
   "securityAnswer": "Ahmed",
   "messages": {
     "registrationSuccess": "Registration completed successfully. You can now log in."
+  },
+  "login": {
+    "invalidPassword": "WrongPassword123!",
+    "expectedSuccessStatusCode": "200",
+    "expectedFailureStatusCode": "401"
   }
 }
