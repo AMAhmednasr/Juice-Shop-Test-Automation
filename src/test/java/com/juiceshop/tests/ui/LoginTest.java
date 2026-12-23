@@ -35,7 +35,9 @@ public class LoginTest extends BaseTest {
 
         // Login
         new LoginPage(driver).navigate()
-                .login(email, password)
+                .enterEmail(email)
+                .enterPassword(password)
+                .clickLoginButton()
                 .verifyLoginErrorMsg(testData.getJsonData("messages.loginError"))
                 .verifyUserRemainsLoggedOut();
 

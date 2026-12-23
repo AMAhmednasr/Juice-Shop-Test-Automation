@@ -20,7 +20,7 @@ import static com.juiceshop.utils.report.AllureConstant.RESULTS_FOLDER;
 public class TestNGListeners  implements ISuiteListener ,IExecutionListener, IInvokedMethodListener, ITestListener {
 
     public void onStart(ISuite suite) {
-suite.getXmlSuite().setName("Automation Exercise");
+suite.getXmlSuite().setName("Juice Shop");
 
     }
 

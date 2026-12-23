@@ -1,0 +1,42 @@
+{
+  "user": {
+    "password": "Password123!",
+    "securityQuestionId": 1,
+    "securityAnswer": "Ahmed"
+  },
+  "product": {
+    "name": "Apple Juice (1000ml)",
+    "quantity": "1",
+    "price": "1.99¤",
+    "expectedCount": "1"
+  },
+  "address": {
+    "name": "Ahmed Abdelmoneim",
+    "country": "United States",
+    "mobileNumber": "01012345678",
+    "zipCode": "12345",
+    "address": "123 Test Street",
+    "city": "New York",
+    "state": "New York"
+  },
+  "delivery": {
+    "method": "Standard Delivery"
+  },
+  "payment": {
+    "pageLabel": "My Payment Options"
+  },
+  "card": {
+    "nameOnCard": "Ahmed Abdelmoneim",
+    "cardNumber": "4111111111111111",
+    "expirationMonth": "12",
+    "expirationYear": "2080",
+    "securityCode": "123"
+  },
+  "orderSummary": {
+    "expectedTotalPrice": "1.99¤"
+  },
+  "messages": {
+
+    "OrderConfirmationMessage": "Thank you for your purchase!"
+  }
+}

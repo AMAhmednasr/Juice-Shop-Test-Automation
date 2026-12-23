@@ -6,6 +6,10 @@ import com.juiceshop.utils.dataReader.PropertyReader;
 import com.juiceshop.utils.logs.LogsManager;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginPage {
 
@@ -50,17 +54,17 @@ public class LoginPage {
     }
 
     @Step("Click on Login button")
-    public LoginPage clickLoginButton() {
+    public LoginPage    clickLoginButton() {
         driver.element().click(loginButton);
         return this;
     }
 
     @Step("Login with email and password")
-    public LoginPage login(String email, String password) {
+    public HomePage login(String email, String password) {
         enterEmail(email);
         enterPassword(password);
         clickLoginButton();
-        return this;
+        return new HomePage(driver);
     }
 
     // Validations
@@ -79,6 +83,22 @@ public class LoginPage {
     @Step("Verify User Remains Logged Out")
     public LoginPage verifyUserRemainsLoggedOut() {
         driver.verification().isElementVisible(loginButton);
+        return this;
+    }
+    @Step("Verify successful login")
+    public LoginPage verifySuccessfulLogin() {
+
+        LogsManager.info("Waiting for account button to be visible");
+
+        WebDriverWait wait = new WebDriverWait(
+                driver.get(),
+                Duration.ofSeconds(10)
+        );
+
+        wait.until(ExpectedConditions.visibilityOfElementLocated(accountButton));
+
+        LogsManager.info("Account button is visible. Login successful");
+
         return this;
     }
 }

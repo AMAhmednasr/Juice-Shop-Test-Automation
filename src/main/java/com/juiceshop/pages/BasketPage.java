@@ -277,6 +277,11 @@ public BasketPage verifyProductRemoved(String productName) {
 
         return this;
     }
+
+    public CheckoutPage proceedToCheckout() {
+        driver.element().click(checkoutButton);
+        return new CheckoutPage(driver);
     }
+}
 
 

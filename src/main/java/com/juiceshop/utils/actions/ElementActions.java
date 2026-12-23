@@ -72,28 +72,32 @@ public class ElementActions {
             try {
                 WebElement element = d.findElement(locator);
 
-                if (element.isDisplayed() && element.isEnabled()) {
-
-                    new Actions(d)
-                            .moveToElement(element)
-                            .perform();
-
-                    element.click();
-
-                    LogsManager.info("Clicked on element: " + locator);
-                    return true;
+                if (!element.isDisplayed() || !element.isEnabled()) {
+                    return false;
                 }
 
+                new Actions(d)
+                        .moveToElement(element)
+                        .perform();
+
+                element.click();
+
+                LogsManager.info("Clicked on element: " + locator);
+
+                return true;
+
+            } catch (org.openqa.selenium.StaleElementReferenceException e) {
+                LogsManager.warn("Element became stale: " + locator);
                 return false;
 
-            } catch (Exception e) {
+            } catch (org.openqa.selenium.NoSuchElementException e) {
+                LogsManager.warn("Element not found yet: " + locator);
                 return false;
             }
         });
 
         return this;
     }
-
 
     // Hover
     public ElementActions hover(By locator) {

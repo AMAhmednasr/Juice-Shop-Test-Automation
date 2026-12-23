@@ -7,6 +7,10 @@ import com.juiceshop.utils.logs.LogsManager;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class HomePage {
 
@@ -27,6 +31,10 @@ public class HomePage {
 
     private final By basketBageCount = By.cssSelector("span[class=\"fa-layers-counter fa-layers-top-right fa-3x warn-notification\"]");
     private final By basketIcon = By.xpath("//button[@aria-label=\"Show the shopping cart\"]");
+
+    private final By homePageHeading = By.cssSelector(
+            "app-search-result main div.heading.mat-elevation-z6.mat-headline-small > div:nth-child(1)"
+    );
 
     // Dynamic Locators
     private By productName(String productName) {
@@ -165,6 +173,16 @@ public class HomePage {
     @Step("Verify basket badge count is: {expectedCount}")
     public HomePage verifyBasketBadgeCount(String expectedCount) {
 
+        WebDriverWait wait = new WebDriverWait(
+                driver.get(),
+                Duration.ofSeconds(10)
+        );
+
+        wait.until(ExpectedConditions.textToBe(
+                basketBageCount,
+                expectedCount
+        ));
+
         String actualCount = driver.element().getText(basketBageCount);
 
         LogsManager.info("Actual Basket Badge Count: " + actualCount);
@@ -174,6 +192,23 @@ public class HomePage {
                 expectedCount,
                 "Basket badge count validation failed"
         );
+
+        return this;
+    }
+
+    @Step("Verify Home Page is displayed")
+    public HomePage verifyHomePageDisplayed() {
+
+        WebDriverWait wait = new WebDriverWait(
+                driver.get(),
+                Duration.ofSeconds(10)
+        );
+
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(homePageHeading)
+        );
+
+        LogsManager.info("Home Page displayed successfully");
 
         return this;
     }

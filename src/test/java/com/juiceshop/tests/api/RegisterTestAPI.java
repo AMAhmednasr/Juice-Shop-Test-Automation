@@ -1,4 +1,3 @@
-
 package com.juiceshop.tests.api;
 
 import com.juiceshop.apis.UserManagmentAPI;
@@ -21,19 +20,20 @@ public class RegisterTestAPI extends BaseTest {
     private UserManagmentAPI userManagmentAPI;
 
     // Test
-    @Description("Verify that a new user can register successfully through API")
     @Test(groups = {"smoke", "regression"})
+    @Description("Verify that a new user can register successfully through API")
     public void validRegisterTC() {
 
         // Generate unique email
         String timeStamp = TimeManager.getSimpleTimestamp();
-
         String email = "ahmed.qa" + timeStamp + "@outlook.com";
 
         // Get test data
         String password = testData.getJsonData("password");
-        String securityQuestionId = testData.getJsonData("securityQuestionId");
-        String securityAnswer = testData.getJsonData("securityAnswer");
+        String securityQuestionId =
+                testData.getJsonData("securityQuestionId");
+        String securityAnswer =
+                testData.getJsonData("securityAnswer");
 
         LogsManager.info("Registering new user through API: " + email);
 
