@@ -16,7 +16,7 @@ logs/
 
 test-output
 
-
+groups.xml/
 # Test Reports
 allure-results/
 allure-report/
