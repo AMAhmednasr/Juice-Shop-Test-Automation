@@ -244,7 +244,7 @@ Product ID and Basket ID are obtained dynamically from test data and API respons
 
 ## 8. Additional Documentation
 
-- [Bug Reports](Bug_Reports.md)
+- [Bug Reports](BUG_REPORTS.md)
 - [Questions & Answers](Questions_Answers.md)
 
 ## 9. Author
