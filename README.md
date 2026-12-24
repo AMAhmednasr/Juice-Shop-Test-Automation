@@ -108,12 +108,6 @@ Run Regression tests:
 mvn clean test -Dgroups=regression
 ```
 
-Run using TestNG suite:
-
-```bash
-mvn clean test -Dsurefire.suiteXmlFiles=groups.xml
-```
-
 ### Allure Report
 
 Generate and open the report:
