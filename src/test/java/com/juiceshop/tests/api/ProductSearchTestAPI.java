@@ -64,10 +64,10 @@ public class ProductSearchTestAPI extends BaseTest {
     @Test(groups = {"smoke", "regression"})
     public void searchProductsByKeywordTC() {
 
-        String keyword = testData.getJsonData("keyword");
+        String keyword = testData.getJsonData("productSearchAPI.keyword");
 
         int expectedStatusCode = Integer.parseInt(
-                testData.getJsonData("expectedStatusCode")
+                testData.getJsonData("productSearchAPI.SuccessStatusCode")
         );
 
         searchProducts(keyword);
@@ -113,10 +113,10 @@ public class ProductSearchTestAPI extends BaseTest {
     @Test(groups = {"regression"})
     public void validateProductSearchResponseStructureTC() {
 
-        String keyword = testData.getJsonData("keyword");
+        String keyword = testData.getJsonData("productSearchAPI.keyword");
 
         int expectedStatusCode = Integer.parseInt(
-                testData.getJsonData("expectedStatusCode")
+                testData.getJsonData("productSearchAPI.SuccessStatusCode")
         );
 
         searchProducts(keyword);

@@ -94,7 +94,7 @@ The Cardholder Name field accepts numeric-only values without displaying a valid
 
 The application should display an appropriate validation message indicating that the entered email address is not registered.
 
-**Actual Result:**
+**Actual Result:**صص
 
 The application does not allow the user to enter the security answer or new password and does not display a validation message explaining that the email address is not registered.
 

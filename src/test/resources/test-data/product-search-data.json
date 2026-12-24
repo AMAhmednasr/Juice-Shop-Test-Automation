@@ -1,4 +1,12 @@
 {
-  "keyword": "apple",
-  "SuccessStatusCode": "200"
+  "productSearch": {
+    "validSearch": "Apple",
+    "expectedProduct": "Apple Juice (1000ml)",
+    "invalidSearch": "xyz12345",
+    "noResultsMessage": "No results found"
+  },
+  "productSearchAPI": {
+    "keyword": "apple",
+    "SuccessStatusCode": 200
+  }
 }

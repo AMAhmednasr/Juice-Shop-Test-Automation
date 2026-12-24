@@ -25,17 +25,17 @@ public class EdgeFactory extends AbsrtactDriver {
         options.addArguments("--disable-popup-extensions");
         options.addArguments("--disable-popup-gpu");
         options.addArguments("--start-maximized");
-        Map<String,Object> prefs = new HashMap<>();
+        Map<String, Object> prefs = new HashMap<>();
         String userDir = System.getProperty("user.dir");
         String downloadPath = userDir + "\\src\\test\\resources\\downloads";
         prefs.put("profile.default_content_settings.popups", 0);
         prefs.put("download.prompt_for_download", false);
-        prefs.put("download.default_directory" , downloadPath);
-        options.setExperimentalOption("prefs" , prefs);
+        prefs.put("download.default_directory", downloadPath);
+        options.setExperimentalOption("prefs", prefs);
         options.setUnhandledPromptBehaviour(UnexpectedAlertBehaviour.IGNORE);
-        options.setCapability(CapabilityType.ACCEPT_INSECURE_CERTS,true);
+        options.setCapability(CapabilityType.ACCEPT_INSECURE_CERTS, true);
         options.setCapability(CapabilityType.UNHANDLED_PROMPT_BEHAVIOUR, UnexpectedAlertBehaviour.IGNORE);
-        options.setCapability(CapabilityType.ENABLE_DOWNLOADS,true);
+        options.setCapability(CapabilityType.ENABLE_DOWNLOADS, true);
         options.addArguments("download.default_directory", downloadPath);
         options.setAcceptInsecureCerts(true);
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
@@ -49,25 +49,24 @@ public class EdgeFactory extends AbsrtactDriver {
     }
 
     @Override
-    public WebDriver createDriver() {  if (PropertyReader.getProperty("executionType").equalsIgnoreCase("Local") ||
-            PropertyReader.getProperty("executionType").equalsIgnoreCase("LocalHeadless")) {
-        return new EdgeDriver(getOptions());
-    }
+    public WebDriver createDriver() {
 
-    else if (PropertyReader.getProperty("executionType").equalsIgnoreCase("Remote") ||
-            PropertyReader.getProperty("executionType").equalsIgnoreCase("RemoteHeadless")) {
-        try {
-            return new RemoteWebDriver(
-                    new URI("http://" + remotehost + ":" + remoteport + "/wd/hub").toURL(), getOptions()
-            );
-        } catch (Exception e) {
-            LogsManager.error("Failed to create remote WebDriver: " + e.getMessage());
-            throw new RuntimeException("Failed to create remote WebDriver", e);
+        if (PropertyReader.getProperty("executionType").equalsIgnoreCase("Local") ||
+                PropertyReader.getProperty("executionType").equalsIgnoreCase("LocalHeadless")) {
+            return new EdgeDriver(getOptions());
+        } else if (PropertyReader.getProperty("executionType").equalsIgnoreCase("Remote") ||
+                PropertyReader.getProperty("executionType").equalsIgnoreCase("RemoteHeadless")) {
+            try {
+                return new RemoteWebDriver(
+                        new URI("http://" + remotehost + ":" + remoteport + "/wd/hub").toURL(), getOptions()
+                );
+            } catch (Exception e) {
+                LogsManager.error("Failed to create remote WebDriver: " + e.getMessage());
+                throw new RuntimeException("Failed to create remote WebDriver", e);
+            }
+        } else {
+            LogsManager.error("Invalid execution type: " + PropertyReader.getProperty("executionType"));
+            throw new IllegalArgumentException("Invalid execution type: " + PropertyReader.getProperty("executionType"));
         }
-    }
-    else {
-        LogsManager.error("Invalid execution type: " + PropertyReader.getProperty("executionType"));
-        throw new IllegalArgumentException("Invalid execution type: " + PropertyReader.getProperty("executionType"));
-    }
     }
 }

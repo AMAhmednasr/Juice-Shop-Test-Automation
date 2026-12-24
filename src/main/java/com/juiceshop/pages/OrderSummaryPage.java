@@ -3,6 +3,10 @@ package com.juiceshop.pages;
 import com.juiceshop.drivers.GUIDriver;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class OrderSummaryPage {
 
@@ -25,16 +29,22 @@ public class OrderSummaryPage {
         return new OrderConfirmationPage(driver);
     }
 
-    // Validations
-    @Step("Verfy total price is displayed")
-    public OrderSummaryPage verifyTotalPrice (String ExpectedTotalPrice) {
+        // Validations
+        @Step("Verify total price is displayed")
+        public OrderSummaryPage verifyTotalPrice(String expectedTotalPrice) {
 
-        String ActualTotalPrice = driver.element().getText(TotalPrice).trim();
+            new WebDriverWait(driver.get(), Duration.ofSeconds(10))
+                    .until(ExpectedConditions.textToBe(TotalPrice, expectedTotalPrice));
 
-        driver.verification().Equals(ExpectedTotalPrice, ActualTotalPrice, "Total price is not matching");
+            String actualTotalPrice = driver.element().getText(TotalPrice).trim();
 
-        return this;
-    }
+            driver.verification().Equals(
+                    actualTotalPrice,
+                    expectedTotalPrice,
+                    "Total price is not matching"
+            );
 
+            return this;
+        }
 
 }

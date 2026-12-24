@@ -137,7 +137,6 @@ public class CheckoutPage {
     }
 
 
-
     // Validations
 
     @Step("Verify Add New Address form is displayed")

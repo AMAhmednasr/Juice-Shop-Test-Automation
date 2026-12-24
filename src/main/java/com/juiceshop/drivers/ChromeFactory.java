@@ -29,7 +29,7 @@ public class ChromeFactory extends AbsrtactDriver {
         options.addArguments("--disable-popup-extensions");
         options.addArguments("--disable-popup-gpu");
         options.addArguments("--start-maximized");
-        Map<String,Object> prefs = new HashMap<>();
+        Map<String, Object> prefs = new HashMap<>();
         String userDir = System.getProperty("user.dir");
         String downloadPath = userDir + File.separator +
                 "src" + File.separator
@@ -38,17 +38,17 @@ public class ChromeFactory extends AbsrtactDriver {
                 + "downloads";
         prefs.put("profile.default_content_settings.popups", 0);
         prefs.put("download.prompt_for_download", false);
-        prefs.put("download.default_directory" , downloadPath);
-        options.setExperimentalOption("prefs" , prefs);
+        prefs.put("download.default_directory", downloadPath);
+        options.setExperimentalOption("prefs", prefs);
         options.setUnhandledPromptBehaviour(UnexpectedAlertBehaviour.IGNORE);
-        options.setCapability(CapabilityType.ACCEPT_INSECURE_CERTS,true);
+        options.setCapability(CapabilityType.ACCEPT_INSECURE_CERTS, true);
         options.setCapability(CapabilityType.UNHANDLED_PROMPT_BEHAVIOUR, UnexpectedAlertBehaviour.IGNORE);
-        options.setCapability(CapabilityType.ENABLE_DOWNLOADS,true);
+        options.setCapability(CapabilityType.ENABLE_DOWNLOADS, true);
         options.addArguments("download.default_directory", downloadPath);
-        options.setCapability(CapabilityType.ENABLE_DOWNLOADS,true);
+        options.setCapability(CapabilityType.ENABLE_DOWNLOADS, true);
 
         if (PropertyReader.getProperty("executionType").equalsIgnoreCase("LocalHeadless") ||
-        PropertyReader.getProperty("executionType").equalsIgnoreCase("RemoteHeadless")) {
+                PropertyReader.getProperty("executionType").equalsIgnoreCase("RemoteHeadless")) {
             options.addArguments("--headless");
         }
         // Disable Chrome password leak detection
@@ -69,22 +69,19 @@ public class ChromeFactory extends AbsrtactDriver {
     public WebDriver createDriver() {
 
         if (PropertyReader.getProperty("executionType").equalsIgnoreCase("Local") ||
-        PropertyReader.getProperty("executionType").equalsIgnoreCase("LocalHeadless")) {
+                PropertyReader.getProperty("executionType").equalsIgnoreCase("LocalHeadless")) {
             return new ChromeDriver(getOptions());
-        }
-
-        else if (PropertyReader.getProperty("executionType").equalsIgnoreCase("Remote") ||
-                 PropertyReader.getProperty("executionType").equalsIgnoreCase("RemoteHeadless")) {
+        } else if (PropertyReader.getProperty("executionType").equalsIgnoreCase("Remote") ||
+                PropertyReader.getProperty("executionType").equalsIgnoreCase("RemoteHeadless")) {
             try {
                 return new RemoteWebDriver(
                         new URI("http://" + remotehost + ":" + remoteport + "/wd/hub").toURL(), getOptions()
                 );
             } catch (Exception e) {
-             LogsManager.error("Failed to create remote WebDriver: " + e.getMessage());
-             throw new RuntimeException("Failed to create remote WebDriver", e);
-         }
-        }
-        else {
+                LogsManager.error("Failed to create remote WebDriver: " + e.getMessage());
+                throw new RuntimeException("Failed to create remote WebDriver", e);
+            }
+        } else {
             LogsManager.error("Invalid execution type: " + PropertyReader.getProperty("executionType"));
             throw new IllegalArgumentException("Invalid execution type: " + PropertyReader.getProperty("executionType"));
         }
