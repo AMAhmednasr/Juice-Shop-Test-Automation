@@ -4,12 +4,15 @@ name: Juice Shop Automation Tests
 on:
   push:
     branches: [ main ]
+
   pull_request:
     branches: [ main ]
+
   workflow_dispatch:
 
 jobs:
   automation-tests:
+    name: UI & API Automation Tests
     runs-on: ubuntu-latest
 
     services:
@@ -18,12 +21,14 @@ jobs:
         ports:
           - 3000:3000
         options: >-
-          --health-cmd "wget -q --spider http://localhost:3000/ || exit 1"
+          --health-cmd "node -e \"require('http').get('http://127.0.0.1:3000/', (r) => process.exit(r.statusCode < 500 ? 0 : 1)).on('error', () => process.exit(1))\""
           --health-interval 10s
           --health-timeout 5s
+          --health-start-period 30s
           --health-retries 15
 
     steps:
+
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -41,8 +46,10 @@ jobs:
               echo "Juice Shop is ready"
               exit 0
             fi
+            echo "Waiting for Juice Shop..."
             sleep 5
           done
+
           echo "Juice Shop failed to start"
           exit 1
 
@@ -58,3 +65,4 @@ jobs:
             target/surefire-reports/
             allure-results/
           if-no-files-found: ignore
+          retention-days: 14
