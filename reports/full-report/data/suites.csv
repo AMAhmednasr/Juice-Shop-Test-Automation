@@ -1,0 +1,31 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Verify that a new user can register successfully through API","605","validRegisterTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.RegisterTestAPI","juiceshop1","com.juiceshop.tests.api.RegisterTestAPI","validRegisterTC"
+"Verify that a new user can register successfully through API","218","validRegisterTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.LoginTestAPI","juiceshop1","com.juiceshop.tests.api.LoginTestAPI","validRegisterTC"
+"Verify that adding a product without authentication token is rejected","83","addProductToBasketWithoutTokenTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.AddToBasketTestAPI","juiceshop1","com.juiceshop.tests.api.AddToBasketTestAPI","addProductToBasketWithoutTokenTC"
+"Verify that the newly registered user can log in","1998","loginToAccount","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.CheckoutTest","juiceshop1","com.juiceshop.tests.ui.CheckoutTest","loginToAccount"
+"Proceed from basket to checkout","4244","proceedToCheckout","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.CheckoutTest","juiceshop1","com.juiceshop.tests.ui.CheckoutTest","proceedToCheckout"
+"Verify product details in the basket","522","verifyBasketDetails","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.CheckoutTest","juiceshop1","com.juiceshop.tests.ui.CheckoutTest","verifyBasketDetails"
+"Login with registered credentials and retrieve authentication token","3477","validLoginTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.AddToBasketTestAPI","juiceshop1","com.juiceshop.tests.api.AddToBasketTestAPI","validLoginTC"
+"Add a product to the basket","2319","addProductToBasket","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.CheckoutTest","juiceshop1","com.juiceshop.tests.ui.CheckoutTest","addProductToBasket"
+"","137","validateProductSearchResponseStructureTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.ProductSearchTestAPI","juiceshop1","com.juiceshop.tests.api.ProductSearchTestAPI","validateProductSearchResponseStructureTC"
+"Verify login with valid credentials returns authentication token","252","validLoginTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.LoginTestAPI","juiceshop1","com.juiceshop.tests.api.LoginTestAPI","validLoginTC"
+"Verify that two different products can be added to the basket.
+Verify that the basket badge count is updated correctly
+and both products are displayed in the shopping basket.
+","1504","addTwoDifferentProductsToBasketTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.BasketTest","juiceshop1","com.juiceshop.tests.ui.BasketTest","addTwoDifferentProductsToBasketTC"
+"Verify login fails with invalid credentials","667","invalidLoginTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.LoginTestAPI","juiceshop1","com.juiceshop.tests.api.LoginTestAPI","invalidLoginTC"
+"Verify that searching for a nonsense term returns no results","1149","invalidProductSearchTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.ProductSearchTest","juiceshop1","com.juiceshop.tests.ui.ProductSearchTest","invalidProductSearchTC"
+"Verify that an authenticated user can add a product to basket","134","addProductToBasketWithTokenTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.AddToBasketTestAPI","juiceshop1","com.juiceshop.tests.api.AddToBasketTestAPI","addProductToBasketWithTokenTC"
+"Register a new user through API before starting checkout","591","registerNewUser","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.CheckoutTest","juiceshop1","com.juiceshop.tests.ui.CheckoutTest","registerNewUser"
+"Select added address and proceed to payment","4822","completeCheckoutAndPlaceOrder","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.CheckoutTest","juiceshop1","com.juiceshop.tests.ui.CheckoutTest","completeCheckoutAndPlaceOrder"
+"Verify that a new user can register successfully and login","2683","validRegisterTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.RegisterTest","juiceshop1","com.juiceshop.tests.ui.RegisterTest","validRegisterTC"
+"","348","checkApiConnection","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.apis.Builder","juiceshop1","com.juiceshop.apis.Builder","checkApiConnection"
+"Verify that searching for a known term returns matching products only","1192","validProductSearchTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.ProductSearchTest","juiceshop1","com.juiceshop.tests.ui.ProductSearchTest","validProductSearchTC"
+"","153","searchProductsByKeywordTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.ProductSearchTestAPI","juiceshop1","com.juiceshop.tests.api.ProductSearchTestAPI","searchProductsByKeywordTC"
+"Verify that login fails with invalid credentials and the user remains logged out","1274","invalidLoginTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.LoginTest","juiceshop1","com.juiceshop.tests.ui.LoginTest","invalidLoginTC"
+"Register a new user before adding a product to basket","1392","validRegisterTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.api.AddToBasketTestAPI","juiceshop1","com.juiceshop.tests.api.AddToBasketTestAPI","validRegisterTC"
+"Verify that changing the quantity of one product
+and removing another product updates the basket total correctly.
+Verify that the basket total equals the sum of
+price multiplied by quantity for the remaining products.
+","3423","verifyBasketTotalAfterQuantityChangeAndRemovalTC","Juice Shop","2026-12-24","passed","2026-12-24","com.juiceshop.tests.ui.BasketCalculationsTest","juiceshop1","com.juiceshop.tests.ui.BasketCalculationsTest","verifyBasketTotalAfterQuantityChangeAndRemovalTC"
