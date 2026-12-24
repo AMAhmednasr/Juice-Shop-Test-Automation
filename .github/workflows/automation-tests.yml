@@ -72,6 +72,7 @@ jobs:
         with:
           name: automation-test-reports
           path: |
+            target/surefire-reports/
             test-output/allure-results/
           if-no-files-found: ignore
           retention-days: 14
