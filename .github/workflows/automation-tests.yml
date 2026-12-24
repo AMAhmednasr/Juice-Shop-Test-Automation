@@ -1,68 +1,66 @@
+  ```yaml
+  name: Juice Shop Automation Tests
 
-name: Juice Shop Automation Tests
+  on:
+    push:
+      branches: [ main ]
 
-on:
-  push:
-    branches: [ main ]
+    pull_request:
+      branches: [ main ]
 
-  pull_request:
-    branches: [ main ]
+    workflow_dispatch:
 
-  workflow_dispatch:
+  jobs:
+    automation-tests:
+      name: UI & API Automation Tests
+      runs-on: ubuntu-latest
 
-jobs:
-  automation-tests:
-    name: UI & API Automation Tests
-    runs-on: ubuntu-latest
+      services:
+        juice-shop:
+          image: bkimminich/juice-shop:latest
+          ports:
+            - 3000:3000
+          options: >-
+            --no-healthcheck
 
-    services:
-      juice-shop:
-        image: bkimminich/juice-shop:latest
-        ports:
-          - 3000:3000
-        options: >-
-          --health-cmd "node -e \"require('http').get('http://127.0.0.1:3000/', (r) => process.exit(r.statusCode < 500 ? 0 : 1)).on('error', () => process.exit(1))\""
-          --health-interval 10s
-          --health-timeout 5s
-          --health-start-period 30s
-          --health-retries 15
+      steps:
 
-    steps:
+        - name: Checkout Repository
+          uses: actions/checkout@v4
 
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+        - name: Set up JDK 21
+          uses: actions/setup-java@v4
+          with:
+            java-version: '21'
+            distribution: temurin
+            cache: maven
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: temurin
-          cache: maven
+        - name: Wait for Juice Shop
+          run: |
+            for i in {1..60}; do
+              if curl -fsS http://localhost:3000/ > /dev/null; then
+                echo "Juice Shop is ready"
+                exit 0
+              fi
+            
+              echo "Waiting for Juice Shop..."
+              sleep 5
+            done
+            
+            echo "Juice Shop failed to start"
+            exit 1
 
-      - name: Wait for Juice Shop
-        run: |
-          for i in {1..30}; do
-            if curl -fsS http://localhost:3000/ > /dev/null; then
-              echo "Juice Shop is ready"
-              exit 0
-            fi
-            echo "Waiting for Juice Shop..."
-            sleep 5
-          done
+        - name: Run Automation Tests
+          run: mvn clean test
 
-          echo "Juice Shop failed to start"
-          exit 1
-
-      - name: Run Automation Tests
-        run: mvn clean test
-
-      - name: Upload Test Reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: automation-test-reports
-          path: |
-            target/surefire-reports/
-            allure-results/
-          if-no-files-found: ignore
-          retention-days: 14
+        - name: Upload Test Reports
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: automation-test-reports
+            path: |
+              target/surefire-reports/
+              allure-results/
+            if-no-files-found: ignore
+            retention-days: 14
+    ```
