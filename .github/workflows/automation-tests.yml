@@ -15,18 +15,6 @@
       name: UI & API Automation Tests
       runs-on: ubuntu-latest
 
-      services:
-        juice-shop:
-          image: bkimminich/juice-shop:latest
-          ports:
-            - 3000:3000
-          options: >-
-            --health-cmd "node -e \"require('http').get('http://127.0.0.1:3000/', (r) => {r.resume(); process.exit(r.statusCode < 500 ? 0 : 1)}).on('error', (e) => {console.error(e.message); process.exit(1)})\""
-            --health-interval 10s
-            --health-timeout 10s
-            --health-start-period 120s
-            --health-retries 10
-
       steps:
         - name: Checkout Repository
           uses: actions/checkout@v4
@@ -38,6 +26,15 @@
             distribution: temurin
             cache: maven
 
+        - name: Start Juice Shop Container
+          run: |
+            docker pull bkimminich/juice-shop:latest
+            
+            docker run -d \
+              --name juice-shop \
+              -p 3000:3000 \
+              bkimminich/juice-shop:latest
+
         - name: Wait for Juice Shop
           run: |
             for i in {1..60}; do
@@ -45,14 +42,29 @@
                 echo "Juice Shop is ready"
                 exit 0
               fi
+            
               echo "Waiting for Juice Shop..."
               sleep 5
             done
+            
             echo "Juice Shop failed to start"
+            docker logs juice-shop
             exit 1
 
         - name: Run Automation Tests
           run: mvn clean test
+
+        - name: Debug Juice Shop
+          if: failure()
+          run: |
+            echo "Container status:"
+            docker ps -a
+            
+            echo "Juice Shop logs:"
+            docker logs juice-shop || true
+            
+            echo "Container inspection:"
+            docker inspect juice-shop || true
 
         - name: Upload Test Reports
           if: always()
@@ -65,3 +77,6 @@
             if-no-files-found: ignore
             retention-days: 14
 
+        - name: Stop Juice Shop Container
+          if: always()
+          run: docker rm -f juice-shop || true
