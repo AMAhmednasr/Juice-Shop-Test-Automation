@@ -1,4 +1,4 @@
-  ```yaml
+
   name: Juice Shop Automation Tests
 
   on:
@@ -63,4 +63,3 @@
               allure-results/
             if-no-files-found: ignore
             retention-days: 14
-    ```
